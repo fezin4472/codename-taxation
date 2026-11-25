@@ -6,7 +6,7 @@ function Header() {
     return (
         <header className='Header_root'>
             <h4><IoMenu size={28} /></h4>
-            <Avatar name="Fernando Londero"></Avatar>
+            <Avatar name="Fulano de Tal"></Avatar>
         </header>
     );
 }

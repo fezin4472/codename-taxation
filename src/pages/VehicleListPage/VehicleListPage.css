@@ -1,0 +1,11 @@
+.VehicleListPage-item {
+    background: var(--secondary-color-alt);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.VehicleListPage-action {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}

@@ -5,7 +5,8 @@ import { searchVehicles } from "../../services/vehicles.service"
 import { SAVEONLOCALSTORAGE } from "../../services/localstorage.service";
 import { toast, Zoom } from "react-toastify";
 import CustomField from "../../components/CustomField/CustomField";
-import { IoMailOutline, IoPencilOutline, IoTrash } from "react-icons/io5";
+import { IoPencilOutline, IoTrash } from "react-icons/io5";
+import './VehicleListPage.css'
 
 function VEHICLELISTPAGE () {
     const navigate = useNavigate();
@@ -22,15 +23,15 @@ function VEHICLELISTPAGE () {
     }
 
     const editVehicle = (vehicleToEdit) => {
-        navigate("/register-v/" + vehicleToEdit.id)
+        navigate("/register/" + vehicleToEdit.id)
     };
 
     const filteredVehicles = vehicles.filter((item) => {
-        return item.name.toLowerCase().includes(searchTerm.toLowerCase());
+        return item.brand.toLowerCase().includes(searchTerm.toLowerCase());
     });
 
     return (
-        <Main title="LISTA DE VEÍCULOS">
+        <Main title="LISTA DE VEÍCULOS" returnTo="/">
             <CustomField
                 type="search"
                 label="pesquisar"
@@ -43,16 +44,14 @@ function VEHICLELISTPAGE () {
                 return (
                     <div key={index} className="VehicleListPage-item">
                         <div>
-                            <h3>{item.name}</h3>
-                                <span className="VehicleListPage-item-email">
-                                    <IoMailOutline/>
-                                    {item.email}
-                                </span>
-                            </div>
-                
-                            <div className="UserListPage-item-action">
+                            <h3>{item.brand}</h3>
+                            <span>{item.model} {item.version}</span>
+                        </div>
+                    
+                        <div className="UserListPage-item-action">
                             <IoPencilOutline
                                 size={24}
+                                color="blue"
                                 onClick={() => editVehicle(item)}
                             />
                             <IoTrash

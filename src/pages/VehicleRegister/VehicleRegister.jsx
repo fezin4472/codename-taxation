@@ -12,7 +12,9 @@ function VEHCILEREGISTER () {
         brand: "",
         model: "",
         version: "",
+        mileage: "",
         plate: "",
+        price: "",
     });
 
     const params = useParams();
@@ -29,16 +31,24 @@ function VEHCILEREGISTER () {
     }, [params.id]);
 
     const save = () => {
-        if (!formVehicle.brand.trim() || !formVehicle.plate.trim()) {
-            toast.warn("OBRIGATORY FILL", { theme: "colored" , transition: Zoom });
-            return;
-        }
+        try {
+            if (
+                !formVehicle.brand.trim() || !formVehicle.model.trim() || formVehicle.version.trim() ||
+                formVehicle.mileage.trim() || !formVehicle.plate.trim() || formVehicle.price.trim()
+            ) {
+                toast.warn("OBRIGATORY FILL", { theme: "colored" , transition: Zoom });
+                return;
+            }
 
-        saveVehicle(formVehicle);
-        toast.success("vehicle saved", { theme: "colored" , transition: Zoom });
+            saveVehicle(formVehicle);
+            toast.success("vehicle saved", { theme: "colored" , transition: Zoom });
+        } catch (error) {
+            toast.error(error.message, { theme: "colored" , transition: Zoom });
+        }
     }
+    
     return (
-        <Main title="CADASTRA UM VEÍCULO">
+        <Main title="CADASTRA UM VEÍCULO" returnTo="/">
             <CustomField 
                 label="Marca"
                 value={formVehicle.brand}
@@ -61,10 +71,22 @@ function VEHCILEREGISTER () {
                 }
             />
             <CustomField
+                type="number"
+                label="Quilometragem"
+            />
+            <CustomField
                 label="Placa"
                 value={formVehicle.plate}
                 onChange={(e) =>
                     setFormVehicle({ ...formVehicle, plate: e.target.value})
+                }
+            />
+            <CustomField
+                type="number"
+                label="Preço"
+                value={formVehicle.price}
+                onChange={(e) =>
+                    setFormVehicle({ ...formVehicle, price: e.target.value})
                 }
             />
 
