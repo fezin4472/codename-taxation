@@ -13,8 +13,10 @@ function VEHCILEREGISTER () {
         model: "",
         version: "",
         mileage: "",
-        plate: "",
+        year: "",
         price: "",
+        plate: "",
+        confirmPlate: "",
     });
 
     const params = useParams();
@@ -25,7 +27,10 @@ function VEHCILEREGISTER () {
             );
 
             if (vehicleToEdit) {
-                setFormVehicle(vehicleToEdit);
+                setFormVehicle((prev) => ({
+                    ...prev,
+                    ...vehicleToEdit
+                }));
             }
         }
     }, [params.id]);
@@ -33,11 +38,16 @@ function VEHCILEREGISTER () {
     const save = () => {
         try {
             if (
-                !formVehicle.brand.trim() || !formVehicle.model.trim() || formVehicle.version.trim() ||
-                formVehicle.mileage.trim() || !formVehicle.plate.trim() || formVehicle.price.trim()
+                !formVehicle.brand.trim() || !formVehicle.model.trim() || !formVehicle.version.trim() ||
+                !formVehicle.mileage.trim() || !formVehicle.year.trim() || !formVehicle.price.trim() ||
+                !formVehicle.plate.trim()
             ) {
                 toast.warn("OBRIGATORY FILL", { theme: "colored" , transition: Zoom });
                 return;
+            }
+
+            if (formVehicle.plate !== formVehicle.confirmPlate) {
+                throw new Error("PLATES NOT THE SAME");
             }
 
             saveVehicle(formVehicle);
@@ -49,7 +59,8 @@ function VEHCILEREGISTER () {
     
     return (
         <Main title="CADASTRA UM VEÍCULO" returnTo="/">
-            <CustomField 
+            <CustomField
+                type="text"
                 label="Marca"
                 value={formVehicle.brand}
                 onChange={(e) =>
@@ -57,6 +68,7 @@ function VEHCILEREGISTER () {
                 }
             />
             <CustomField
+                type="text"
                 label="Modelo"
                 value={formVehicle.model}
                 onChange={(e) =>
@@ -64,6 +76,7 @@ function VEHCILEREGISTER () {
                 }
             />
             <CustomField
+                type="text"
                 label="Versão"
                 value={formVehicle.version}
                 onChange={(e) =>
@@ -73,12 +86,17 @@ function VEHCILEREGISTER () {
             <CustomField
                 type="number"
                 label="Quilometragem"
+                value={formVehicle.mileage}
+                onChange={(e) =>
+                    setFormVehicle({ ...formVehicle, mileage: e.target.value})
+                }
             />
             <CustomField
-                label="Placa"
-                value={formVehicle.plate}
+                type="number"
+                label="Ano"
+                value={formVehicle.year}
                 onChange={(e) =>
-                    setFormVehicle({ ...formVehicle, plate: e.target.value})
+                    setFormVehicle({ ...formVehicle, year: e.target.value})
                 }
             />
             <CustomField
@@ -87,6 +105,22 @@ function VEHCILEREGISTER () {
                 value={formVehicle.price}
                 onChange={(e) =>
                     setFormVehicle({ ...formVehicle, price: e.target.value})
+                }
+            />
+            <CustomField
+                type="text"
+                label="Placa"
+                value={formVehicle.plate}
+                onChange={(e) =>
+                    setFormVehicle({ ...formVehicle, plate: e.target.value})
+                }
+            />
+            <CustomField
+                type="text"
+                label="Confirmar Placa"
+                value={formVehicle.confirmPlate}
+                onChange={(e) =>
+                    setFormVehicle({ ...formVehicle, confirmPlate: e.target.value})
                 }
             />
 

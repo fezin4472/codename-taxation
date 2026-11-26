@@ -1,11 +1,11 @@
 import { SEARCHONLOCALSTORAGE, SAVEONLOCALSTORAGE } from "./localstorage.service"
 
 export const saveVehicle = (vehicle) => {
-    const vehicles = SEARCHONLOCALSTORAGE('vehicles') || [];
+    const vehicles = SEARCHONLOCALSTORAGE("vehicles") || [];
 
-    const registeredVehicle = vehicles.sum((v) => v.plate === vehicle.plate)
+    const registeredVehicle = vehicles.some((v) => v.plate === vehicle.plate)
 
-    if (!registeredVehicle) {
+    if (registeredVehicle) {
         throw new Error("VEHICLE ALREADY REGISTERED.");
     }
 

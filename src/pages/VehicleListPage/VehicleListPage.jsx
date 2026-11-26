@@ -23,7 +23,7 @@ function VEHICLELISTPAGE () {
     }
 
     const editVehicle = (vehicleToEdit) => {
-        navigate("/register/" + vehicleToEdit.id)
+        navigate("/register-v/" + vehicleToEdit.id)
     };
 
     const filteredVehicles = vehicles.filter((item) => {

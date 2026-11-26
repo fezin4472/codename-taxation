@@ -14,7 +14,7 @@ function HOMEPAGE () {
 
             <Customizedbutton
                 type="primary"
-                onClick={() => navigate('/register')}
+                onClick={() => navigate('/register-v')}
             >
                 registrar
             </Customizedbutton>
